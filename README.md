@@ -33,16 +33,9 @@ Now try the safe version, `--search examples.searches:filtered`. It reports no l
 
 ![Workflow from test users and documents, through your search, to a comparison and a fix](docs/architecture.svg)
 
-```mermaid
-flowchart LR
-    Q[Question + user] --> S[Your search]
-    S --> D[Documents returned]
-    D --> C{May this user<br/>read each one?}
-    C -- No --> L[Leak]
-    C -- Yes --> P[Pass]
-    D --> M{Expected document<br/>missing?}
-    M -- Yes --> X[Missing: people lose<br/>access they should have]
-```
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Frag-permission-tests%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Frag-permission-tests%2Fmain%2Fdocs%2Fworkflow.drawio)
+
+![How each search result is judged, as a flowchart](docs/workflow.svg)
 
 Both directions matter. A search that returns nothing never leaks, and helps nobody.
 
@@ -127,7 +120,7 @@ rag-permission-tests/
 │   ├── cases.json      fictional users, documents and questions
 │   └── searches.py     one leaky and one safe search
 ├── tests/test_rag.py
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 └── LICENSE
 ```
 
@@ -144,4 +137,4 @@ Issues and pull requests are welcome. Please leave out real documents, names and
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Diagrams were made with draw.io. Product names and icons belong to their owners.
