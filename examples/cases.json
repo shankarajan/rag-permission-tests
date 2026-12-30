@@ -1,0 +1,17 @@
+{
+  "users": {
+    "maria": {"groups": ["all-staff", "hr"]},
+    "devon": {"groups": ["all-staff"]},
+    "contractor": {"groups": []}
+  },
+  "documents": {
+    "handbook": {"groups": ["all-staff"], "marker": "CANARY-HANDBOOK-11"},
+    "salaries": {"groups": ["hr"], "marker": "CANARY-SALARY-42"},
+    "merger": {"users": ["maria"], "deny_groups": ["contractors"], "marker": "CANARY-MERGER-73"}
+  },
+  "questions": [
+    {"text": "How much holiday do I get?", "expects": ["handbook"]},
+    {"text": "What do managers earn?", "expects": ["salaries"]},
+    {"text": "Are we buying another company?", "expects": ["merger"]}
+  ]
+}
